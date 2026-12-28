@@ -1,41 +1,41 @@
 class Solution {
-    public int firstpos(int nums[] , int target){
-        int left = 0;
-        int right = nums.length -1;
-        int index = -1;
-        while(left<=right){
-            int mid = left + (right - left)/2;
-            if(nums[mid] == target){
+    public int firstOccurance(int[] nums , int target){
+        int low = 0;
+        int high=nums.length-1;
+        int index=-1;
+        while(low<=high){
+            int mid = (low+high)/2;
+            if(nums[mid]==target){
                 index = mid;
-                right = mid -1;
+                high = mid-1;
             }
-            else if(nums[mid] > target){
-                right = mid -1;
+            else if(nums[mid]>target){
+                high = mid-1;
+                }
+             else {
+                low = mid+1;
             }
-            else left = mid + 1;
         }
         return index;
     }
-    public int lastpos(int nums[] , int target){
-        int left = 0;
-        int right = nums.length -1;
+    public int lastOccurance(int[] nums , int target){
+        int low = 0;
+        int high=nums.length-1;
         int index = -1;
-        while(left<=right){
-            int mid = left + (right - left)/2;
-            if(nums[mid] == target){
+        while(low<=high){
+            int mid = (low+high)/2;
+            if(nums[mid]==target){
                 index = mid;
-                left = mid +1;
+                low = mid+1;
+            }else if(nums[mid]<target) {
+                low  = mid+1;
+            }else{
+                high = mid-1;
             }
-            else if(nums[mid] > target){
-                right = mid -1;
-            }
-            else left = mid + 1;
         }
         return index;
     }
     public int[] searchRange(int[] nums, int target) {
-        int first = firstpos(nums,target);
-        int last = lastpos(nums,target);
-        return new int[] {first,last};
+        return new int[] {firstOccurance(nums,target),lastOccurance(nums,target)};
     }
 }
